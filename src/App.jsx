@@ -358,7 +358,7 @@ function App() {
                 onClick={() => setDetailProject(project)}
               >
                 <div
-                  className="relative overflow-hidden rounded-[1.5rem] shadow-sm border border-outline-variant transition-all duration-300 hover:shadow-xl bg-surface flex flex-col h-full"
+                  className="relative overflow-hidden rounded-xl md:rounded-[1.5rem] shadow-sm border border-outline-variant transition-all duration-300 hover:shadow-xl bg-surface flex flex-col h-full"
                 >
                   <div className="relative" style={{ backgroundColor: project.bgColor || '#F8F9FA' }}>
                     <img
@@ -376,8 +376,8 @@ function App() {
                   </div>
                   <div className="p-5 bg-surface flex-grow flex flex-col justify-between">
                     <div>
-                      <h3 className="font-headline-md text-[20px] leading-[28px] font-semibold text-on-surface mb-1 group-hover:text-primary transition-colors">{project.title}</h3>
-                      <span className="text-label-sm font-label-sm text-on-surface-variant font-medium tracking-wide block">
+                      <h3 className="font-headline-md text-[14px] md:text-[20px] leading-[20px] md:leading-[28px] font-semibold text-on-surface mb-1 group-hover:text-primary transition-colors">{project.title}</h3>
+                      <span className="hidden md:block text-label-sm font-label-sm text-on-surface-variant font-medium tracking-wide">
                         {project.category}
                       </span>
                     </div>
