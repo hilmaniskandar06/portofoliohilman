@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StudioMinimal | Creative Portfolio</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed-variant": "#204e44",
+                    "secondary-fixed": "#ffdcc5",
+                    "outline-variant": "#c0c8c4",
+                    "inverse-on-surface": "#f3f0ef",
+                    "primary-container": "#bff0e1",
+                    "inverse-primary": "#a0d0c2",
+                    "secondary-container": "#ffd8be",
+                    "on-primary": "#ffffff",
+                    "surface-container-low": "#f6f3f2",
+                    "background": "#fcf9f8",
+                    "on-secondary-fixed-variant": "#5b412e",
+                    "error-container": "#ffdad6",
+                    "on-tertiary": "#ffffff",
+                    "surface-variant": "#e5e2e1",
+                    "surface-bright": "#fcf9f8",
+                    "primary-fixed-dim": "#a0d0c2",
+                    "on-surface": "#1c1b1b",
+                    "on-background": "#1c1b1b",
+                    "on-tertiary-fixed": "#211633",
+                    "on-tertiary-container": "#6e6083",
+                    "on-secondary": "#ffffff",
+                    "surface": "#fcf9f8",
+                    "surface-container-high": "#eae7e7",
+                    "surface-container-highest": "#e5e2e1",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed": "#bcedde",
+                    "on-surface-variant": "#404846",
+                    "on-secondary-container": "#7a5d48",
+                    "secondary": "#755844",
+                    "secondary-fixed-dim": "#e4bfa6",
+                    "on-primary-container": "#416f63",
+                    "tertiary-fixed-dim": "#d0c0e7",
+                    "inverse-surface": "#313030",
+                    "tertiary-container": "#eee0ff",
+                    "surface-container": "#f0eded",
+                    "on-error-container": "#93000a",
+                    "tertiary": "#65587a",
+                    "surface-dim": "#dcd9d9",
+                    "on-primary-fixed": "#00201a",
+                    "outline": "#707975",
+                    "tertiary-fixed": "#ecdcff",
+                    "surface-tint": "#39675b",
+                    "on-tertiary-fixed-variant": "#4d4161",
+                    "on-secondary-fixed": "#2b1707",
+                    "on-error": "#ffffff",
+                    "primary": "#39675b",
+                    "error": "#ba1a1a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "lg": "48px",
+                    "gutter": "24px",
+                    "sm": "12px",
+                    "margin-desktop": "64px",
+                    "md": "24px",
+                    "xs": "4px",
+                    "margin-mobile": "20px",
+                    "xl": "80px"
+            },
+            "fontFamily": {
+                    "headline-xl-mobile": ["Plus Jakarta Sans"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "body-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-xl": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "label-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-xl-mobile": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "headline-xl": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .masonry-grid {
+            columns: 1;
+            column-gap: 24px;
+        }
+        @media (min-width: 768px) { .masonry-grid { columns: 2; } }
+        @media (min-width: 1024px) { .masonry-grid { columns: 3; } }
+        @media (min-width: 1440px) { .masonry-grid { columns: 4; } }
+        
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 24px;
+        }
+        
+        .glass-nav {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* Initial Entrance Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+        }
+
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+    </style>
+</head>
+<body class="bg-background text-on-background selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-container-lowest/80 backdrop-blur-md shadow-sm dark:shadow-none transition-all duration-300 ease-in-out">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-[1440px] mx-auto">
+<div class="font-headline-md text-headline-md font-bold text-on-surface dark:text-on-surface-variant">
+                StudioMinimal
+            </div>
+<div class="hidden md:flex items-center gap-xl">
+<a class="font-label-md text-label-md text-primary dark:text-primary-fixed-dim font-bold border-b-2 border-primary hover:scale-105 transition-transform duration-200" href="#">Works</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline hover:text-primary transition-colors hover:scale-105 transition-transform duration-200" href="#">About</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline hover:text-primary transition-colors hover:scale-105 transition-transform duration-200" href="#">Contact</a>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-full font-label-md text-label-md hover:scale-110 transition-transform duration-200 shadow-sm active:scale-95">
+                Hire Me
+            </button>
+</div>
+</nav>
+<main>
+<!-- Hero Section -->
+<section class="pt-32 pb-20 px-margin-mobile md:px-margin-desktop min-h-[716px] flex flex-col items-center justify-center relative overflow-hidden">
+<div class="relative z-10 text-center max-w-4xl">
+<h1 class="animate-fade-in-up font-headline-xl-mobile md:font-headline-xl text-headline-xl-mobile md:text-headline-xl text-on-surface mb-6 tracking-tight">
+                    Modern Minimalist Design.<br/>
+<span class="text-primary italic">Crafting delightful digital experiences.</span>
+</h1>
+<p class="animate-fade-in-up delay-100 font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-2xl mx-auto">
+                    Focused on creating high-end interfaces that balance aesthetic elegance with functional clarity. Specialized in UI/UX, branding, and motion.
+                </p>
+<div class="animate-fade-in-up delay-200 flex flex-wrap justify-center gap-md">
+<button class="bg-primary text-on-primary font-label-md text-label-md px-xl py-4 rounded-full shadow-lg hover:scale-105 hover:shadow-xl active:scale-95 transition-all duration-300">
+                        Explore Work
+                    </button>
+<button class="border-2 border-primary-container text-primary font-label-md text-label-md px-xl py-4 rounded-full hover:bg-primary-container/20 hover:scale-105 active:scale-95 transition-all duration-300">
+                        The Process
+                    </button>
+</div>
+</div>
+<!-- Soft pastel decorative elements -->
+<div class="absolute -top-24 -left-24 w-96 h-96 bg-primary-container/40 rounded-full blur-[100px] pointer-events-none"></div>
+<div class="absolute -bottom-24 -right-24 w-96 h-96 bg-tertiary-fixed/40 rounded-full blur-[100px] pointer-events-none"></div>
+</section>
+<!-- Portfolio Masonry Section -->
+<section class="px-margin-mobile md:px-margin-desktop py-xl max-w-[1440px] mx-auto">
+<div class="masonry-grid">
+<!-- Project 1: UI/UX -->
+<div class="masonry-item group cursor-pointer">
+<div class="relative overflow-hidden rounded-xl bg-[#E0F2F1] shadow-sm transition-all duration-500 hover:-translate-y-3 hover:shadow-2xl">
+<img class="w-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A clean, minimalist mobile app interface for a high-end financial dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHltxFvrRW4nf2WT3Zu-On1ShScuQk4r_evIT_xt--oHqgTztEB8GxWT8FCLtUl-XryilFx3g2pMiUpVdhlwLHBLYfa_lCcO01r5byZkJNdZ3Uv-cDskHoi3XsRUd7HHwkPSBN4srcD7Vkpzz5VvwpNQyZajHMTeVjPRZmH7TtJqFfz8w_D1hR4wA3JqUt00T5GFmqIgE0cV9WiXbModjkJa7Tkk2z50WOeDSOv3dstLX05tandr939xAW22Yo-55_aLxkj87dPwM"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-md text-on-primary">
+<span class="bg-on-primary text-primary px-3 py-1 rounded-full text-label-sm font-label-sm w-fit mb-2">UI/UX Design</span>
+<h3 class="font-headline-md text-headline-md font-bold">Aura App</h3>
+</div>
+</div>
+</div>
+<!-- Project 2: Branding -->
+<div class="masonry-item group cursor-pointer">
+<div class="relative overflow-hidden rounded-xl bg-[#FCE4EC] shadow-sm transition-all duration-500 hover:-translate-y-3 hover:shadow-2xl">
+<img class="w-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A sophisticated branding mock-up for a premium fragrance house named Lumina." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKi15JTXD_KLKGm-4JXhqMG5fToBxhRjZe91GeUUcTitiz1kV9nom8V53x2eRMVHaqCd4-uXJPtbNNdJ8i7P4GFdoJcrIkbRXnkVZu-XkcMiHI-b-zdLHR5uKNzNWB-fV0BdH5lF-mtqtdC-YKI31RN5XpcrykfLJEEYxaVhsmmyw_MKvxEPfl8j7BRJP92e7oj0zxi13KIHW0wOUsWl2sksK1UYbSOgy4QqGe-kN2bg9rIVzTLKsKGJVL6B0quIbTyF-Vjb_-Ss0"/>
+<div class="absolute inset-0 bg-tertiary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-md text-on-tertiary">
+<span class="bg-on-tertiary text-tertiary px-3 py-1 rounded-full text-label-sm font-label-sm w-fit mb-2">Branding</span>
+<h3 class="font-headline-md text-headline-md font-bold">Lumina Identity</h3>
+</div>
+</div>
+</div>
+<!-- Project 3: Typography -->
+<div class="masonry-item group cursor-pointer">
+<div class="relative overflow-hidden rounded-xl bg-[#E8EAF6] shadow-sm transition-all duration-500 hover:-translate-y-3 hover:shadow-2xl">
+<img class="w-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Experimental typography poster showcasing a modern sans-serif font layout." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA46-NwLkJWey-etFBz7dozQCjUcO8A_yQCuE79FK-XdJ28DjxN5PJMzrUjFn_ka7Hz7NlBL3UxZ9MItYHbXCpNuoqI0r2V2URfp8WzI8CuV4vjBSnyn6hNh-iCaSb1Xgvu_l5H_eIx69Cl2YtpZzh7T3SV7dNS-loC9sSDPXHQFGw_bcjd7--u9fiCRxcwfEmV4YjmRXytmTcFy_h39PYP_L3eeRYXBToG39D1Uvwc8ikhssb9Tmpxrde2lzHmL2Ql4Pjpp1UoKtc"/>
+<div class="absolute inset-0 bg-secondary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-md text-on-secondary">
+<span class="bg-on-secondary text-secondary px-3 py-1 rounded-full text-label-sm font-label-sm w-fit mb-2">Typography</span>
+<h3 class="font-headline-md text-headline-md font-bold">Kinetica Type</h3>
+</div>
+</div>
+</div>
+<!-- Project 4: Motion -->
+<div class="masonry-item group cursor-pointer">
+<div class="relative overflow-hidden rounded-xl bg-[#F3E5F5] shadow-sm transition-all duration-500 hover:-translate-y-3 hover:shadow-2xl">
+<img class="w-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A 3D abstract motion design still showing flowing, silk-like ribbons." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwVjcysnGpeV57hd18J2NCt1ujxGEv3jkCVYJK3ds6X42_OkGY9dOUebpMMKUpESKZ9SUnxdrskfCe7pRcFGJXUAKKvhk5OqseCsY1EZpoEWaeczdPgMRJXKG0FUx4hzCHVxLj-lh16JFJBOPZt92QyCXNMzgAzjYhcpLR-kGIM_hgzb1J8ZE6DhmJ7deaZpQwIQp5IZQTZmqRMXOZtDSYOiQaxCMPvfD0i8l8nfz1zNcD7M0gX71IQWTKrrsHNWUYQaw9k0LotY8"/>
+<div class="absolute inset-0 bg-primary-container/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-md text-on-primary-container">
+<span class="bg-on-primary-container text-white px-3 py-1 rounded-full text-label-sm font-label-sm w-fit mb-2">Motion</span>
+<h3 class="font-headline-md text-headline-md font-bold">Flux Animation</h3>
+</div>
+</div>
+</div>
+<!-- Project 5: Web Design -->
+<div class="masonry-item group cursor-pointer">
+<div class="relative overflow-hidden rounded-xl bg-[#FFF3E0] shadow-sm transition-all duration-500 hover:-translate-y-3 hover:shadow-2xl">
+<img class="w-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A desktop browser mock-up showing a high-end architectural portfolio website." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMsS62HU7Mr7icCk2_GSs1Aetp-6AZptFYyhL-MPtWbi8c8wMvt8w_UF7tET6B-4JWOxJuztuH30h2Cw4ZpZWD3zlPr_X02-Hmb8ijMMQ7xzwoAM0axq6kr3VKU4XDte7qNTF8C00LCUZxDsFPAxfhwsOZ4CDv-JWkXYMgP0OFGI-fQNOhCWJBf0w6GA_69PfSTnqerKdV_Zm2yTeYZYxJE-RparGZApbNZIgIVoCZMwzuGgQIuIO2HpnpQBAb4inWixDEq_ua4iE"/>
+<div class="absolute inset-0 bg-secondary-container/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-md text-on-secondary-container">
+<span class="bg-on-secondary-container text-white px-3 py-1 rounded-full text-label-sm font-label-sm w-fit mb-2">Web Design</span>
+<h3 class="font-headline-md text-headline-md font-bold">Architrave Site</h3>
+</div>
+</div>
+</div>
+<!-- Project 6: App Interface -->
+<div class="masonry-item group cursor-pointer">
+<div class="relative overflow-hidden rounded-xl bg-[#E1F5FE] shadow-sm transition-all duration-500 hover:-translate-y-3 hover:shadow-2xl">
+<img class="w-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A health and wellness mobile application interface showing a meditation progress screen." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDE0cghOYpLrhqlpiW6Wd_lHInC3TikwqaVoqnm6wCJTOQSyIOqQynOAWXU_OrkO7d3OX44RUJPA80hqXYM9abx27mtb7XSDYp4a9VI8zOxf5PyGW_nodlQ3lAMnAJOLe3VxtcMC2beOh0ddbY53nsU01zm-ARhuwZZMGgSQGx8D8IPoi5nAy10tZ_dXNMD-4P-5QIMIzHB2mLgyvrM1T1QnBy1TDJPbyYZssy8iQOr_fHZehHQYzgUos0c27pMppezGZMUkjUcJv8"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-md text-on-primary">
+<span class="bg-on-primary text-primary px-3 py-1 rounded-full text-label-sm font-label-sm w-fit mb-2">App Design</span>
+<h3 class="font-headline-md text-headline-md font-bold">Zenith Meditate</h3>
+</div>
+</div>
+</div>
+<!-- Project 7: Product Photography -->
+<div class="masonry-item group cursor-pointer">
+<div class="relative overflow-hidden rounded-xl bg-[#F9FBE7] shadow-sm transition-all duration-500 hover:-translate-y-3 hover:shadow-2xl">
+<img class="w-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Minimalist product design showcase featuring a contemporary smartwatch." src="https://lh3.googleusercontent.com/aida-public/AB6AXuASu7Yk1dky_ICwGl88cLyT_zXZBLA-loD3iE5NRRdk99iY8EprNkYXsc5OQDC7lGlYAyqQ051HzhR7_brQ2-vboxlRrZFJ1M6PXa9cJVPPyRiM1SdlQUaxZecVnoMUCQKzDLvFN5Odf6upTnGOw2Ll2v-i6EBeNAai0DiRYkGggsMJzsZhOqwWUQza5sQjwNHIMYExY7y3vlhhqNJQjLeukMO2LAE5pYJPFkidreV5wHQP5nPB_ffgZ3_k4hlr5NHhuOg9IS0qUTs"/>
+<div class="absolute inset-0 bg-on-surface/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-md text-on-surface">
+<span class="bg-on-surface text-surface px-3 py-1 rounded-full text-label-sm font-label-sm w-fit mb-2">Product</span>
+<h3 class="font-headline-md text-headline-md font-bold">Nova Watch UI</h3>
+</div>
+</div>
+</div>
+<!-- Project 8: Editorial -->
+<div class="masonry-item group cursor-pointer">
+<div class="relative overflow-hidden rounded-xl bg-[#FFFDE7] shadow-sm transition-all duration-500 hover:-translate-y-3 hover:shadow-2xl">
+<img class="w-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A modern editorial magazine layout featuring bold photography of industrial design objects." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfCJqTaaQL5PURFjmsQM13x7a_gUe8BcPvjPIsnJP4tjGHXZ0xAc2rIAwh09nxVHSwJtAHjGNZgWtDlvZyqMffvyH0_DncIVQniISGsPEjKKCUfT0S1ArayYVzm2T77HlL37HSezV8iwUtPJctHnTlC1FQcgpoWhiCUzdVr8sK6BoJV8Zl-lu0jtXKsbd9FkkHPSRziTDXvd_E5xu19Jv8ySSi2v1o5kZTEDyGlalB2UgrmBMTdh4ghX7Ub92k_aWdKxLJ4ZNB_N8"/>
+<div class="absolute inset-0 bg-secondary/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-md text-on-secondary">
+<span class="bg-on-secondary text-secondary px-3 py-1 rounded-full text-label-sm font-label-sm w-fit mb-2">Editorial</span>
+<h3 class="font-headline-md text-headline-md font-bold">Vantage Journal</h3>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-xl px-margin-mobile md:px-margin-desktop bg-surface-container-low text-center">
+<div class="max-w-3xl mx-auto">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-6">Let's create something extraordinary together.</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-xl">
+                    Currently accepting new projects for Q3 2024. Whether you're a startup or an established brand, let's talk about your next vision.
+                </p>
+<a class="inline-flex items-center gap-base font-headline-md text-headline-md text-primary font-bold group" href="mailto:hello@studiominimal.design">
+                    Get in touch
+                    <span class="material-symbols-outlined group-hover:translate-x-2 transition-transform">arrow_forward</span>
+</a>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-xl bg-surface dark:bg-surface-dim transition-opacity duration-200">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-mobile md:px-margin-desktop gap-md max-w-[1440px] mx-auto">
+<div class="font-headline-md text-headline-md font-bold text-primary">
+                StudioMinimal
+            </div>
+<div class="flex gap-lg">
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Dribbble</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Behance</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">LinkedIn</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors opacity-50 hover:opacity-100" href="/admin">Admin</a></div>
+<div class="font-body-md text-body-md text-secondary dark:text-secondary-fixed opacity-70">
+                © 2024 StudioMinimal. All rights reserved.
+            </div>
+</div>
+</footer>
+<script>
+        // Micro-interactions for smooth navigation behavior
+        let lastScrollTop = 0;
+        const nav = document.querySelector('nav');
+
+        window.addEventListener('scroll', () => {
+            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            if (scrollTop > lastScrollTop && scrollTop > 100) {
+                // Downscroll
+                nav.style.transform = 'translateY(-100%)';
+            } else {
+                // Upscroll
+                nav.style.transform = 'translateY(0)';
+                if (scrollTop > 50) {
+                    nav.classList.add('glass-nav', 'shadow-md');
+                } else {
+                    nav.classList.remove('glass-nav', 'shadow-md');
+                }
+            }
+            lastScrollTop = scrollTop;
+        });
+
+        // Staggered entrance animation for portfolio items using Intersection Observer
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    // Trigger animation
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-12');
+                    // Stop observing once animated
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.masonry-item').forEach((item, index) => {
+            // Set initial state
+            item.classList.add('opacity-0', 'translate-y-12', 'transition-all', 'duration-[800ms]', 'ease-out');
+            // Apply a slight delay based on horizontal position or index for initial screen items
+            item.style.transitionDelay = `${(index % 4) * 100}ms`;
+            observer.observe(item);
+        });
+    </script>
+</body></html>
